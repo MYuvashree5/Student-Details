@@ -2,9 +2,8 @@
   <div class="form-container">
     <h2 class="form-title">🎓 Students Details</h2>
 
-    <!-- Form Grid -->
     <div class="form-grid">
-      <!-- Left Column -->
+
       <div class="form-column">
         <input v-model="name" placeholder="Name" />
         <input v-model="dob" type="date" placeholder="Date of Birth" />
@@ -13,7 +12,6 @@
         <input v-model="bloodGroup" placeholder="Blood Group" />
       </div>
 
-      <!-- Right Column -->
       <div class="form-column">
         <input v-model="fatherName" placeholder="Father's Name" />
         <input v-model="motherName" placeholder="Mother's Name" />
@@ -27,7 +25,6 @@
       </div>
     </div>
 
-    <!-- Last Fields (vertical) -->
     <div class="form-column-vertical">
       <input v-model="interests" placeholder="Area of Interest" />
       <select v-model="maritalStatus">
@@ -37,13 +34,11 @@
       </select>
     </div>
 
-    <!-- Buttons -->
     <div class="button-group">
       <button @click="addStudent" class="submit-btn">Submit</button>
       <button @click="downloadCSV" class="download-btn">Download Excel</button>
     </div>
 
-    <!-- Students List -->
     <h3 class="students-title">All Students</h3>
     <ul class="students-list">
       <li v-for="(student, index) in students" :key="index">
@@ -77,7 +72,7 @@ export default {
           educationStatus: this.educationStatus, degree: this.degree,
           interests: this.interests, maritalStatus: this.maritalStatus
         });
-        // reset fields
+        
         this.name = ""; this.dob = ""; this.age = ""; this.email = "";
         this.bloodGroup = ""; this.fatherName = ""; this.motherName = "";
         this.collegeName = ""; this.educationStatus = ""; this.degree = "";
@@ -106,7 +101,6 @@ export default {
 </script>
 
 <style scoped>
-/* Container */
 .form-container {
   max-width: 700px;
   margin: 40px auto;
@@ -117,14 +111,13 @@ export default {
   font-family: 'Arial', sans-serif;
 }
 
-/* Title */
+
 .form-title {
   text-align: center;
   color: #333;
   margin-bottom: 25px;
 }
 
-/* Form Grid: 2 columns */
 .form-grid {
   display: flex;
   gap: 20px;
@@ -138,7 +131,6 @@ export default {
   flex-direction: column;
 }
 
-/* Last two fields vertical */
 .form-column-vertical {
   display: flex;
   flex-direction: column;
@@ -159,7 +151,6 @@ input:focus, select:focus {
   box-shadow: 0 0 5px rgba(91, 141, 239, 0.3);
 }
 
-/* Buttons */
 .button-group {
   display: flex;
   gap: 15px;
@@ -196,7 +187,6 @@ button {
   transform: translateY(-2px);
 }
 
-/* Students List */
 .students-title {
   margin-top: 30px;
   color: #333;
